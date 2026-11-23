@@ -1,0 +1,18 @@
+﻿<Page x:Class="RetroGarage.Pages.ModelPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="32,28" MaxWidth="850">
+            <TextBlock Text="Выберите свою классику" Style="{StaticResource Title}"/>
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Модель автомобиля" Style="{StaticResource Label}"/>
+                    <ComboBox ItemsSource="{Binding Models}" SelectedItem="{Binding SelectedModel, Mode=TwoWay}" ItemTemplate="{StaticResource PriceChoice}"/>
+                    <TextBlock Text="{Binding SelectedModel.Description}" Margin="0,12,0,4" Foreground="#6E6E73"/>
+                    <TextBlock Text="Двигатель · доплата к базовой цене" Style="{StaticResource Label}"/>
+                    <ComboBox ItemsSource="{Binding AvailableEngines}" SelectedItem="{Binding SelectedEngine, Mode=TwoWay}" ItemTemplate="{StaticResource PriceChoice}"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

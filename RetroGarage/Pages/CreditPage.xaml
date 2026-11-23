@@ -1,0 +1,42 @@
+﻿<Page x:Class="RetroGarage.Pages.CreditPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="32,28" MaxWidth="850">
+            <TextBlock Text="Рассчитайте платёж" Style="{StaticResource Title}"/>
+            <TextBlock Text="Укажите первоначальный взнос и срок кредита." Style="{StaticResource Subtitle}"/>
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="{Binding DownPaymentPercent, StringFormat=Первоначальный взнос: {0}%}" Style="{StaticResource Label}"/>
+                    <Slider Minimum="0" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True" SmallChange="1" LargeChange="10" Margin="0,8,0,4" Value="{Binding DownPaymentPercent, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                    <Grid>
+                        <TextBlock Text="0%" Foreground="#6E6E73"/>
+                        <TextBlock Text="100%" HorizontalAlignment="Right" Foreground="#6E6E73"/>
+                    </Grid>
+                    <TextBlock Text="Срок кредита, месяцев · от 12 до 96" Style="{StaticResource Label}"/>
+                    <ComboBox ItemsSource="{Binding LoanTerms}" SelectedItem="{Binding LoanMonths, Mode=TwoWay}" MaxWidth="240" MinWidth="180" HorizontalAlignment="Left"/>
+                    <Grid Margin="0,20,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Text="Стоимость автомобиля" Margin="0,6"/>
+                        <TextBlock Grid.Column="1" Margin="20,6,0,6" Text="{Binding TotalPrice, StringFormat={}{0:N0} ₽}"/>
+                        <TextBlock Grid.Row="1" Text="Первоначальный взнос" Margin="0,6"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" Margin="20,6,0,6" Text="{Binding DownPayment, StringFormat={}{0:N2} ₽}"/>
+                        <TextBlock Grid.Row="2" Text="Сумма кредита" Margin="0,6"/>
+                        <TextBlock Grid.Row="2" Grid.Column="1" Margin="20,6,0,6" Text="{Binding LoanAmount, StringFormat={}{0:N2} ₽}"/>
+                        <TextBlock Grid.Row="3" Text="В месяц" FontSize="24" FontWeight="SemiBold" Margin="0,16,0,0"/>
+                        <TextBlock Grid.Row="3" Grid.Column="1" FontSize="24" FontWeight="SemiBold" Margin="20,16,0,0" Text="{Binding MonthlyPayment, StringFormat={}{0:N2} ₽}"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

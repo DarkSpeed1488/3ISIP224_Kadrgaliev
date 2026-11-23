@@ -1,0 +1,13 @@
+﻿<Page x:Class="RetroGarage.Pages.SummaryPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="32,28" MaxWidth="850">
+            <TextBlock Text="Ваша конфигурация" Style="{StaticResource Title}"/>
+            <TextBlock Text="Проверьте комплектацию и стоимость. Для изменений вернитесь назад." Style="{StaticResource Subtitle}"/>
+            <Border Style="{StaticResource Card}">
+                <ContentControl Content="{Binding}" ContentTemplate="{StaticResource Summary}"/>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>
