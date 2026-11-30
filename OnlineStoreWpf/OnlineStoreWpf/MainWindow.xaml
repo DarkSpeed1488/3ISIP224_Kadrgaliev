@@ -1,0 +1,46 @@
+﻿<Window x:Class="OnlineStoreWpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Интернет-магазин"
+        Width="1280" Height="720"
+        WindowStartupLocation="CenterScreen"
+        Background="WhiteSmoke"
+        FontFamily="Segoe UI">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="64"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Border Grid.Row="0"
+                Background="White"
+                BorderBrush="GainsBoro"
+                BorderThickness="0, 0, 0, 1"
+                Padding="24,0">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Center">
+                    <Button Content="Каталог"
+                            Click="CatalogButton_Click"
+                            Padding="16,8"
+                            Margin="0, 0, 8, 0"
+                            Background="White"
+                            BorderBrush="Gainsboro"/>
+                    <Button Content="Корзина"
+                            Click="CartButton_Click"
+                            Padding="16,8"
+                            Background="white"
+                            BorderBrush="Gainsboro"/>
+                </StackPanel>
+                <TextBlock Text="Интернет-магазин"
+                           FontSize="22"
+                           FontWeight="SemiBold"
+                           VerticalAlignment="Center"/>
+            </DockPanel>
+        </Border>
+        <Frame Grid.Row="1"
+               x:Name="MainFrame"
+               NavigationUIVisibility="Hidden"
+               Margin="24"/>
+    </Grid>
+</Window>
